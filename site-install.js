@@ -47,9 +47,9 @@
           .status { font-size:13px; overflow-wrap:anywhere; }
           @media(max-width:480px) { .trigger { padding:8px 10px; gap:5px; font-size:12px; } }
         </style>
-        <button class="trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="install-guide" title="Install or save this website">
+        <button class="trigger" part="trigger" type="button" aria-label="Install App" aria-haspopup="dialog" aria-expanded="false" aria-controls="install-guide" title="Install or save this website">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 7v7m-3-3 3 3 3-3M11 18h2"/></svg>
-          <span>Install App</span>
+          <span part="label">Install App</span>
         </button>
         <dialog id="install-guide" aria-labelledby="install-title">
           <button class="close" type="button" aria-label="Close install guide" title="Close"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
@@ -63,7 +63,9 @@
       const isInstalled = () => installed || standalone();
       this.update = () => {
         trigger.disabled = busy;
-        trigger.querySelector("span").textContent = isInstalled() ? "Installed" : "Install App";
+        const label = isInstalled() ? "Installed" : "Install App";
+        trigger.querySelector("span").textContent = label;
+        trigger.setAttribute("aria-label", label);
       };
       const openGuide = message => {
         const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);

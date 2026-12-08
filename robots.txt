@@ -1,5 +1,5 @@
 User-Agent: *
 Allow: /
 
-Host: https://convertertool.net
-Sitemap: https://convertertool.net/sitemap.xml
+Host: https://mp4togif.site
+Sitemap: https://mp4togif.site/sitemap.xml

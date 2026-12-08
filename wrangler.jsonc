@@ -2,11 +2,45 @@
   "name": "mp4togif-site",
   "account_id": "3789ceba4fb3e9ee9868e1d4fb7ab1d3",
   "compatibility_date": "2026-06-11",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "assets": {
     "directory": ".",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/blog-feedback",
+      "/api/blog-feedback/"
+    ]
   },
-  "observability": { "enabled": true, "head_sampling_rate": 1 }
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "main": "feedback-worker.mjs",
+  "send_email": [
+    {
+      "name": "BLOG_FEEDBACK_EMAIL",
+      "destination_address": "marlonqiu2027@gmail.com",
+      "allowed_sender_addresses": [
+        "feedback@mp4togif.site"
+      ]
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "BLOG_FEEDBACK_LIMIT",
+      "namespace_id": "1423081881",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "FEEDBACK_FROM": "feedback@mp4togif.site",
+    "FEEDBACK_TO": "marlonqiu2027@gmail.com"
+  }
 }

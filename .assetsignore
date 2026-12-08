@@ -12,3 +12,5 @@ wrangler.*
 .assetsignore
 .gitignore
 ffmpeg/ffmpeg-core.wasm
+/feedback-worker.mjs
+.wrangler/
